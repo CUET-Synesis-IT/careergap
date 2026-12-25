@@ -14,9 +14,13 @@ app.disable("x-powered-by");
 
 app.use(helmet());
 
+const corsOrigins = env.CORS_ORIGIN.split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: env.CORS_ORIGIN,
+    origin: corsOrigins.length === 1 ? corsOrigins[0] : corsOrigins,
   }),
 );
 

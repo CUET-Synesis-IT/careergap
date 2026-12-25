@@ -14,5 +14,5 @@ COPY . .
 RUN npm run build
 
 EXPOSE 5000
-CMD npx prisma migrate deploy && npm run prisma:seed && node dist/server.js
+CMD npx prisma migrate deploy && node dist/server.js
 
