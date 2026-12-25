@@ -1,0 +1,23 @@
+name: Demo Database Reset
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+jobs:
+  reset-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger CareerGap demo reset endpoint
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          DEMO_RESET_SECRET: ${{ secrets.DEMO_RESET_SECRET }}
+        run: |
+          if [ -z "$BACKEND_URL" ] || [ -z "$DEMO_RESET_SECRET" ]; then
+            echo "BACKEND_URL or DEMO_RESET_SECRET secret is not set; skipping."
+            exit 0
+          fi
+          curl -fsS --max-time 90 -X POST \
+            -H "x-cron-secret: ${DEMO_RESET_SECRET}" \
+            "${BACKEND_URL%/}/api/internal/demo-reset"

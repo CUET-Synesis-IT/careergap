@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import { prisma } from "../config/database";
 import { AppError } from "../middleware/error.middleware";
+import { DEMO_REVIEWER_EMAIL } from "./demo-seed.service";
 import type {
   CreateReviewerInput,
   UpdateReviewerInput,
@@ -70,6 +71,7 @@ export async function updateReviewer(
     },
     select: {
       id: true,
+      email: true,
       role: true,
     },
   });
@@ -79,6 +81,17 @@ export async function updateReviewer(
       "Reviewer not found.",
       404,
       "REVIEWER_NOT_FOUND",
+    );
+  }
+
+  if (
+    reviewer.email === DEMO_REVIEWER_EMAIL &&
+    input.isActive === false
+  ) {
+    throw new AppError(
+      "The demo reviewer account cannot be deactivated.",
+      403,
+      "DEMO_ACCOUNT_PROTECTED",
     );
   }
 

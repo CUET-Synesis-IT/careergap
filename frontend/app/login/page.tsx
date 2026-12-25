@@ -9,7 +9,7 @@ import { z } from "zod";
 import { useAuth } from "@/context/auth-context";
 import { ApiError } from "@/lib/api/client";
 import { getRoleDefaultPath } from "@/lib/auth/routes";
-import { AlertCircle, User, ShieldCheck, ShieldAlert } from "lucide-react";
+import { AlertCircle, User, ShieldCheck, ShieldAlert, Sparkles, Clock } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
@@ -20,6 +20,27 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 type LoginMode = "USER" | "REVIEWER" | "SUPER_ADMIN";
 
+const DEMO_CREDENTIALS: Record<
+  LoginMode,
+  { label: string; email: string; password: string }
+> = {
+  USER: {
+    label: "Demo Candidate",
+    email: "user@careergap.demo",
+    password: "DemoUser123!",
+  },
+  REVIEWER: {
+    label: "Demo Reviewer",
+    email: "reviewer@careergap.demo",
+    password: "DemoReviewer123!",
+  },
+  SUPER_ADMIN: {
+    label: "Demo Admin",
+    email: "admin@careergap.demo",
+    password: "DemoAdmin123!",
+  },
+};
+
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
@@ -29,10 +50,18 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
+
+  const handleFillDemo = () => {
+    const creds = DEMO_CREDENTIALS[selectedRole];
+    setValue("email", creds.email, { shouldValidate: true });
+    setValue("password", creds.password, { shouldValidate: true });
+    setServerError(null);
+  };
 
   const onSubmit = async (data: LoginFormData) => {
     setServerError(null);
@@ -201,6 +230,35 @@ export default function LoginPage() {
               </Link>
             </div>
           )}
+
+          {/* Try Demo Account */}
+          <div className="mt-6 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  Try {DEMO_CREDENTIALS[selectedRole].label}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {DEMO_CREDENTIALS[selectedRole].email}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleFillDemo}
+                disabled={isSubmitting}
+                className="shrink-0 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              >
+                Fill Demo Credentials
+              </button>
+            </div>
+          </div>
+
+          {/* Cold-start Notice */}
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] text-zinc-500 dark:text-zinc-400">
+            <Clock className="h-3 w-3 shrink-0" />
+            Hosted on a free tier — the first request may take ~30s while the server wakes up.
+          </p>
         </div>
       </div>
     </div>

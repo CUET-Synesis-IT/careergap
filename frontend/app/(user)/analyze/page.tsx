@@ -17,6 +17,7 @@ import {
   Info,
   AlertCircle,
   Loader2,
+  Download,
 } from "lucide-react";
 
 export default function AnalyzePage() {
@@ -164,14 +165,24 @@ export default function AnalyzePage() {
 
       {/* Step 1: Upload Resume Section */}
       <section className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
-          <FileText className="h-4 w-4 text-zinc-500" />
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-            Step 1: Upload Your Resume
-          </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+          <div className="flex items-center gap-2">
+            <FileText className="h-4 w-4 text-zinc-500" />
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Step 1: Upload Your Resume
+            </h2>
+          </div>
+          <a
+            href="/sample-resume.pdf"
+            download="Alex_Morgan_Sample_Resume.pdf"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>Download Sample Resume PDF</span>
+          </a>
         </div>
         <p className="text-xs text-zinc-500">
-          Select a PDF file containing your work history, skills, and experience.
+          Select a PDF file containing your work history, skills, and experience. Don&apos;t have one handy? Use the sample resume PDF above.
         </p>
 
         <ResumeUploader

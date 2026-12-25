@@ -39,6 +39,8 @@ const envSchema = z.object({
   ADMIN_EMAIL: z.string().email().optional().or(z.literal("")),
 
   ADMIN_PASSWORD: z.string().optional().or(z.literal("")),
+
+  DEMO_RESET_SECRET: z.string().default(""),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
