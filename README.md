@@ -1,250 +1,347 @@
+<div align="center">
+
 # CareerGap
 
-CareerGap is an AI-assisted career skill-gap analyzer with verified human review. It enables candidates to upload technical resumes, compare extracted skills against predefined career profiles, and receive a deterministic match score that is subsequently verified and refined by expert human reviewers.
+### AI-Assisted Career Skill-Gap Analyzer with Verified Human Review
+
+Upload a PDF resume, benchmark extracted technical skills against curated engineering career profiles using deterministic scoring, and receive a human-verified final readiness report.
+
+<p>
+  <a href="https://github.com/CUET-Synesis-IT/careergap/actions/workflows/ci.yml">
+    <img src="https://github.com/CUET-Synesis-IT/careergap/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+  <a href="https://careergap-five.vercel.app">
+    <img src="https://img.shields.io/badge/Live%20Demo-careergap--five.vercel.app-10b981?style=flat&logo=vercel&logoColor=white" alt="Live Demo" />
+  </a>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat&logo=next.js&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/Express-5-374151?style=flat&logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169e1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
+  <img src="https://img.shields.io/badge/Redis-7-dc382d?style=flat&logo=redis&logoColor=white" alt="Redis 7" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-f59e0b?style=flat" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <a href="https://careergap-five.vercel.app"><strong>🌐 Live Demo</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-end-to-end-product-walkthrough"><strong>🎬 Video Walkthrough</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-live-demo--sandbox-accounts"><strong>🔑 Demo Accounts</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-architecture"><strong>🏗️ Architecture</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-quick-start"><strong>🚀 Quick Start</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-documentation"><strong>📚 Docs</strong></a>
+</p>
+
+</div>
 
 ---
 
-## What Problem It Solves
+## 🎬 End-to-End Product Walkthrough
 
-Automated resume screening often produces inconsistent or overly optimistic match results when relying solely on generative AI models. CareerGap addresses this problem using a hybrid workflow:
+Click the preview below to watch the full **1080p HD walkthrough (`1m 38s`)** covering the Candidate, Reviewer, and Super Admin workflows end to end on the live deployment.
 
-1. **AI for Extraction**: AI is strictly limited to extracting technical skills from raw resume text.
-2. **Deterministic Matching**: Skill matching and percentage scores are calculated deterministically by backend logic based on skill importance levels (High, Medium, Bonus).
-3. **Human Review**: Expert reviewers audit and verify the AI baseline evaluation before final scores are published to the candidate.
+<div align="center">
+  <a href="docs/assets/careergap-demo.mp4">
+    <img src="docs/assets/careergap-preview.gif" alt="CareerGap End-to-End Product Walkthrough Preview" width="900" />
+  </a>
+  <p>
+    <a href="docs/assets/careergap-demo.mp4"><strong>▶️ Watch Full 1080p HD Walkthrough (1m 38s MP4)</strong></a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://careergap-five.vercel.app"><strong>🌐 Try Live Deployment</strong></a>
+  </p>
+</div>
+
+<details>
+<summary><strong>📸 View Role-by-Role Screenshots</strong></summary>
+
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-ai-baseline.png" alt="AI Baseline Match Score and Extracted Skills" />
+      <br />
+      <strong>01. AI Baseline Evaluation</strong><br />
+      <sub>Extracted technical skills & deterministic 72.2% initial match score</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-reviewer-audit.png" alt="Human Reviewer Audit Form" />
+      <br />
+      <strong>02. Human Reviewer Audit</strong><br />
+      <sub>Lock-protected queue task with score calibration, skill tags & notes</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-verified-report.png" alt="Published Human-Verified Final Report" />
+      <br />
+      <strong>03. Published Verified Report</strong><br />
+      <sub>Final 76.2% human-verified result (+4.0% calibrated) & AI baseline toggle</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-admin-governance.png" alt="Super Admin Reviewer Management" />
+      <br />
+      <strong>04. Super Admin Governance</strong><br />
+      <sub>Provision, activate, and deactivate reviewer accounts</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
-## Main Workflow
+## 🔑 Live Demo & Sandbox Accounts
 
-```text
-User
- ↓
-Register / Login
- ↓
-Upload Resume (PDF)
- ↓
-Select Target Career
- ↓
-AI Analysis (Skill Extraction + Deterministic Matching)
- ↓
-Human Review Queue
- ↓
-Final Verified Result
+Try the full workflow immediately at **[careergap-five.vercel.app](https://careergap-five.vercel.app)** using the built-in one-click **"Fill Demo Credentials"** button on `/login` (or the credentials below):
+
+| Role | Email | Password | Default Route |
+| :--- | :--- | :--- | :--- |
+| **`USER`** *(Candidate)* | `user@careergap.demo` | `DemoUser123!` | `/dashboard` |
+| **`REVIEWER`** *(Expert)* | `reviewer@careergap.demo` | `DemoReviewer123!` | `/reviewer/tasks` |
+| **`SUPER_ADMIN`** *(Admin)* | `admin@careergap.demo` | `DemoAdmin123!` | `/admin/reviewers` |
+
+> **Tips for testing the live sandbox:**
+> - **Sample PDF included:** On `/analyze`, click **Download Sample Resume PDF** (`/sample-resume.pdf`) if you don't have a resume handy.
+> - **Automatic sandbox reset:** A scheduled GitHub Actions workflow (`.github/workflows/demo-reset.yml`) resets the demo dataset every 12 hours via `/api/internal/demo-reset`.
+> - **Free-tier cold start:** The backend sleeps when idle, so the very first login request may take ~30 seconds to wake up.
+
+---
+
+## ✨ Why CareerGap?
+
+Purely generative resume screeners often drift, hallucinate skills, or produce inconsistent match percentages between identical runs. CareerGap isolates AI to the single task it does best and wraps it in deterministic math and human accountability:
+
+1. **Bounded AI Extraction** — Google Gemini receives parsed resume text strictly to extract technical skills into a normalized list. The LLM never decides scores or pass/fail verdicts.
+2. **Deterministic Canonical Matching** — The backend scoring engine (`backend/src/services/scoring.service.ts`) applies `NFKC` + canonical normalization and computes a reproducible `matched / required × 100` percentage rounded to two decimals, paired with skill importance tiers (`HIGH`, `MEDIUM`, `LOW`).
+3. **Distributed-Locked Human Review** — Completed AI baselines enter a reviewer queue protected by 15-minute exclusive claim locks. Subject-matter reviewers audit the extraction, calibrate scores/skills, leave notes, and publish the final verified result.
+
+---
+
+## 🏗️ Architecture
+
+CareerGap is built as a clean **Modular Monolith** with strict separation between the client UI, REST API, AI provider abstraction, relational persistence, and caching/locking layer.
+
+```mermaid
+flowchart LR
+  subgraph Clients["Role-Based Users"]
+    U["Candidate (USER)"]
+    R["Reviewer (REVIEWER)"]
+    A["Admin (SUPER_ADMIN)"]
+  end
+
+  subgraph FE["Frontend (Next.js 16 App Router)"]
+    UI["React 19 • Tailwind CSS • TanStack Query"]
+  end
+
+  subgraph BE["Backend REST API (Express 5 + TypeScript)"]
+    API["Auth & RBAC Middleware"]
+    PDF["PDF Parser (pdf-parse)"]
+    AI["AI Provider (Google Gemini)"]
+    SCORE["Deterministic Scoring Engine"]
+    LOCK["Review Queue & Lock Service"]
+  end
+
+  subgraph Data["Data & Cache Layer"]
+    PG[("PostgreSQL 16 (Prisma ORM)")]
+    RD[("Redis 7 (Profile Cache & Locks)")]
+  end
+
+  U --> UI
+  R --> UI
+  A --> UI
+  UI -->|"Authenticated REST (/api/*)"| API
+  API --> PDF
+  API --> AI
+  API --> SCORE
+  API --> LOCK
+  SCORE --> PG
+  LOCK --> PG
+  LOCK --> RD
+  API --> RD
 ```
 
----
-
-## Main Roles
-
-The application supports three distinct user roles with specific access boundaries:
-
-- **`USER`**: Candidates who upload PDF resumes, select target career profiles, initiate skill-gap analyses, and view initial AI baselines as well as human-verified final results.
-- **`REVIEWER`**: Subject-matter experts who access the review queue, claim analysis tasks using distributed locks, inspect candidate resume text against AI extractions, calibrate match scores/skills, and publish final results.
-- **`SUPER_ADMIN`**: Administrative users responsible for managing reviewer accounts (provisioning, updating roles, and updating active status).
+For deep-dive architectural details, see [docs/architecture.md](docs/architecture.md).
 
 ---
 
-## Architecture
+## 👥 Role-Based Access & Capabilities
 
-CareerGap is built as a clean **Modular Monolith**.
+All authorization and ownership checks are enforced server-side on the Express API.
 
-- **Frontend**: Next.js 16 (App Router) client application with React 19, Tailwind CSS, and TanStack Query.
-- **Backend**: Express.js REST API service built with TypeScript, Node.js, and Prisma ORM.
-- **Database**: PostgreSQL 16 relational database for persistent user, career, resume, analysis, and review task data.
-- **Cache & Distributed Lock**: Redis for caching parsed career profiles and handling concurrent reviewer task claiming locks.
-- **AI Provider**: Abstraction layer integrating with Google Gemini API for resume skill extraction.
-- **Containerization**: Docker & Docker Compose for seamless multi-container deployment and local development setup.
-
-For complete architectural details, see [docs/architecture.md](docs/architecture.md).
+| Capability | `USER` | `REVIEWER` | `SUPER_ADMIN` |
+| :--- | :---: | :---: | :---: |
+| Upload PDF resumes *(text extracted; raw file not stored)* | ✅ | — | — |
+| Run AI skill extraction & deterministic matching | ✅ | — | — |
+| View personal dashboard, history & verified reports | ✅ | — | — |
+| Browse open review queue & claim tasks (15-min lock) | — | ✅ | — |
+| Calibrate scores, edit skills & publish final reviews | — | ✅ | — |
+| Release claimed tasks back to queue | — | ✅ | — |
+| Provision, activate & deactivate reviewer accounts | — | — | ✅ |
 
 ---
 
-## Repository Structure
+## 🎯 Predefined Engineering Career Catalog
+
+CareerGap ships with **10 seeded career skill profiles** cached in Redis for fast retrieval:
+
+| Career Profile | Slug | Career Profile | Slug |
+| :--- | :--- | :--- | :--- |
+| **Backend Engineer (Node.js)** | `backend_engineer` | **Full-Stack Engineer** | `fullstack_engineer` |
+| **Frontend Engineer** | `frontend_engineer` | **Mobile Engineer** | `mobile_engineer` |
+| **AI/ML Engineer** | `ai_ml_engineer` | **Cloud Engineer** | `cloud_engineer` |
+| **DevOps Engineer** | `devops_engineer` | **QA / SDET Engineer** | `qa_sdet_engineer` |
+| **Data Engineer** | `data_engineer` | **Cybersecurity Engineer** | `cybersecurity_engineer` |
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, TanStack Query, React Hook Form, Zod, Recharts, Lucide React |
+| **Backend** | Node.js 20+, Express 5, TypeScript, Prisma ORM, JWT + `bcrypt`, `pdf-parse`, Multer, Zod, Helmet, CORS |
+| **Data & Cache** | PostgreSQL 16 (primary relational store), Redis 7 / Redis Stack (career profile cache & concurrent review locks) |
+| **AI Layer** | Google Gemini API via pluggable provider abstraction |
+| **Infrastructure & CI** | Docker & Docker Compose, GitHub Actions (CI + 12h demo reset workflow) |
+| **Testing & Quality** | Vitest, Supertest, ESLint, Prettier |
+
+---
+
+## 📁 Repository Structure
 
 ```text
 careergap/
-├── backend/                # Node.js + Express + Prisma REST API
-│   ├── prisma/             # Database schema, migrations, and seed script
-│   ├── src/                # Controllers, services, routes, middleware, AI providers
-│   ├── tests/              # Vitest integration and unit tests
-│   ├── Dockerfile          # Production backend Docker configuration
-│   └── package.json        # Backend dependencies and npm scripts
-├── frontend/               # Next.js App Router client application
-│   ├── app/                # Route components (Auth, User Dashboard, Reviewer Queue, Admin)
-│   ├── components/         # Reusable UI widgets and layout navigation
-│   ├── lib/                # API client modules, helpers, and TypeScript types
-│   ├── Dockerfile          # Production frontend Docker configuration
-│   └── package.json        # Frontend dependencies and npm scripts
-├── docs/                   # Architectural & technical design documentation
+├── .github/workflows/
+│   ├── ci.yml                # Backend & Frontend CI (lint, build, migrate, seed, test)
+│   └── demo-reset.yml        # Scheduled 12h demo database reset trigger
+├── backend/                  # Express 5 + TypeScript + Prisma REST API
+│   ├── prisma/               # Schema, migrations, and seed entry point
+│   ├── src/                  # Routes, controllers, services, middleware, AI providers
+│   ├── tests/                # Vitest + Supertest unit & integration tests
+│   └── Dockerfile            # Production backend container image
+├── frontend/                 # Next.js 16 App Router client application
+│   ├── app/                  # Public, (user), (reviewer), and (admin) route groups
+│   ├── components/           # Navigation, analysis charts, uploader, review forms
+│   ├── context/              # Auth context provider
+│   ├── lib/                  # API client modules, helpers, and TypeScript types
+│   ├── public/               # Static assets including sample-resume.pdf
+│   └── Dockerfile            # Production frontend container image
+├── docs/
+│   ├── assets/               # Walkthrough MP4, inline GIF preview, and role screenshots
 │   ├── api-documentation.md
 │   ├── architecture.md
 │   ├── backend-plan.md
 │   ├── database-schema.md
 │   ├── development-guide.md
 │   └── frontend-plan.md
-├── docker-compose.yml      # Orchestration for PostgreSQL, Redis, Backend, and Frontend
-├── LICENSE                 # MIT License
-└── README.md               # Main project documentation
+├── docker-compose.yml        # Orchestrates PostgreSQL, Redis, Backend, and Frontend
+├── LICENSE                   # MIT License
+└── README.md
 ```
 
 ---
 
-## Technology Stack
+## 🚀 Quick Start
 
-### Backend
-- **Runtime**: Node.js (v20+)
-- **Language**: TypeScript
-- **Framework**: Express.js
-- **ORM**: Prisma ORM
-- **Authentication**: JWT (JSON Web Tokens) with `bcrypt` password hashing
-- **PDF Parser**: `pdf-parse`
-- **Validation**: Zod
+### Prerequisites
 
-### Frontend
-- **Framework**: Next.js 16 (App Router)
-- **UI & React**: React 19, Tailwind CSS, Lucide React, Recharts
-- **State & Data Fetching**: TanStack Query (React Query)
-- **Forms & Validation**: React Hook Form, Zod
-
-### Database & Caching
-- **Database**: PostgreSQL 16
-- **Cache & Locking**: Redis 7 / Redis Stack
-
-### AI Layer
-- **Provider**: Google Gemini API via native `fetch` provider abstraction
-
-### Infrastructure & Testing
-- **Containerization**: Docker & Docker Compose
-- **Testing**: Vitest, Supertest (Backend)
-- **Linting & Code Quality**: ESLint, Prettier
-
----
-
-## Prerequisites
-
-Before running the project locally, ensure you have the following installed:
-
-- **Node.js**: v20.x or higher
-- **npm**: v10.x or higher
-- **Docker Engine**: v24.x or higher
-- **Docker Compose**: v2.x or higher
+- **Node.js** v20.x+ and **npm** v10.x+
+- **Docker Engine** v24.x+ and **Docker Compose** v2.x+
 - **Git**
 
----
-
-## Quick Start (Docker Compose)
-
-The fastest way to get the full CareerGap application running locally is using Docker Compose:
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/CUET-Synesis-IT/careergap
-   cd careergap
-   ```
-
-2. **Configure Environment Variables:**
-   Copy the example environment files for both backend and frontend:
-   ```bash
-   cp backend/.env.example backend/.env
-   cp frontend/.env.example frontend/.env
-   ```
-   *(Ensure you update `AI_API_KEY` in `backend/.env` with a valid Google Gemini API key if testing real AI extraction).*
-
-3. **Start services:**
-   ```bash
-   docker compose up -d --build
-   ```
-
-4. **Access the application:**
-   - **Frontend App**: `http://localhost:3000`
-   - **Backend REST API**: `http://localhost:5000/api`
-   - **Redis Commander / Insights** (if enabled): `http://localhost:8001`
-
----
-
-## Environment Variables
-
-CareerGap requires configuration files in both `backend/` and `frontend/` directories.
-
-- **Backend configuration**: Defined in `backend/.env` (see template at `backend/.env.example`).
-- **Frontend configuration**: Defined in `frontend/.env` (see template at `frontend/.env.example`).
-
-> **Security Note:** Never commit `.env` files or secret keys to source control.
-
----
-
-## Local Development
-
-If developing outside Docker, services can be launched independently:
-
-1. **Start Databases (PostgreSQL & Redis):**
-   ```bash
-   docker compose up -d postgres redis
-   ```
-
-2. **Setup and Run Backend:**
-   ```bash
-   cd backend
-   npm ci
-   npx prisma generate
-   npx prisma migrate dev
-   npm run prisma:seed
-   npm run dev
-   ```
-
-3. **Setup and Run Frontend:**
-   ```bash
-   cd frontend
-   npm ci
-   npm run dev
-   ```
-
-For detailed setup instructions, see [docs/development-guide.md](docs/development-guide.md).
-
----
-
-## Testing & Verification
-
-### Backend Automated Tests
-The backend includes integration and unit tests built with Vitest and Supertest covering authentication, resume upload validation, deterministic skill matching, concurrency locking, and reviewer workflows:
+### Option 1: Docker Compose (Recommended)
 
 ```bash
-cd backend
-npm test
+git clone https://github.com/CUET-Synesis-IT/careergap.git
+cd careergap
+
+# 1. Configure environment variables
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+# (Set AI_API_KEY in backend/.env to a valid Google Gemini API key)
+
+# 2. Build and start all services
+docker compose up -d --build
 ```
 
-### Frontend Verification
-The frontend relies on static type checking and ESLint rules alongside production build verification:
+Services will be available at:
+- **Frontend App:** `http://localhost:3000`
+- **Backend REST API:** `http://localhost:5000/api`
+- **Redis Insight:** `http://localhost:8001`
+
+### Option 2: Local Development
 
 ```bash
-cd frontend
+# 1. Start PostgreSQL & Redis via Docker
+docker compose up -d postgres redis
+
+# 2. Setup and run backend
+cd backend
+npm ci
+npx prisma generate
+npx prisma migrate dev
+npm run prisma:seed
+npm run dev
+
+# 3. In a new terminal, setup and run frontend
+cd ../frontend
+npm ci
+npm run dev
+```
+
+For full configuration details, see [docs/development-guide.md](docs/development-guide.md).
+
+---
+
+## 🔐 Environment Variables
+
+Both `backend/` and `frontend/` maintain their own `.env` files based on their respective `.env.example` templates:
+
+- **`backend/.env`** — Database URL, Redis URL, JWT secret/expiry, CORS origin, AI provider config (`AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_TIMEOUT_MS`), upload limits, and initial admin/demo reset config.
+- **`frontend/.env`** — `NEXT_PUBLIC_API_URL` pointing to your backend API base (e.g. `http://localhost:5000/api`).
+
+> **Security Note:** Never commit `.env` files, JWT secrets, database credentials, or AI API keys to source control.
+
+---
+
+## 🧪 Testing & CI Verification
+
+GitHub Actions (`.github/workflows/ci.yml`) runs full validation on every push and pull request across PostgreSQL 16 and Redis 7 service containers.
+
+```bash
+# Backend checks (lint, build, Vitest + Supertest suite)
+cd backend
+npm run lint
+npm run build
+npm test
+
+# Frontend checks (lint, production Next.js build)
+cd ../frontend
 npm run lint
 npm run build
 ```
 
 ---
 
-## Important Documentation
+## 📚 Documentation
 
-Detailed project documentation is available in the `docs/` directory:
-
-- 🏗️ [Architecture Documentation](docs/architecture.md) — System design, data flow, and architectural principles.
-- ⚙️ [Backend Plan](docs/backend-plan.md) — Detailed backend service specifications.
-- 🎨 [Frontend Plan](docs/frontend-plan.md) — Frontend page specs, states, and user flows.
-- 🔌 [API Documentation](docs/api-documentation.md) — REST endpoints, payloads, headers, and status codes.
-- 🗄️ [Database Schema](docs/database-schema.md) — Entity-relationship models and index structures.
-- 🛠️ [Development Guide](docs/development-guide.md) — Developer guidelines and workspace configuration.
-
----
-
-## Security Notes
-
-- **Secret Protection**: Never check in production JWT secrets, database credentials, or AI API keys into Git.
-- **Authorization Enforcers**: All business logic, role checks, and ownership verifications are enforced strictly at the backend API level.
-- **Frontend Boundary**: The client application communicates strictly through authenticated REST endpoints (`/api/...`) and never connects directly to database or cache instances.
+| Document | Description |
+| :--- | :--- |
+| [docs/architecture.md](docs/architecture.md) | System design, data flow, and architectural principles |
+| [docs/api-documentation.md](docs/api-documentation.md) | REST endpoints, request/response schemas, and error codes |
+| [docs/database-schema.md](docs/database-schema.md) | Entity-relationship models, constraints, and indexes |
+| [docs/backend-plan.md](docs/backend-plan.md) | Backend service specifications and concurrency strategy |
+| [docs/frontend-plan.md](docs/frontend-plan.md) | Frontend page specs, states, and role-based user flows |
+| [docs/development-guide.md](docs/development-guide.md) | Local development setup and contributor guidelines |
 
 ---
 
-## License
+## 📄 License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
